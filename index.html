@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jewels Reflection | Your Complete Jewellery Wardrobe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      padding-bottom: 70px; /* Space for fixed bottom nav */
+    }
+
+    /* 1. Top Announcement Bar */
+    .announcement-bar {
+      background-color: #051424;
+      color: #ffffff;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .announcement-bar span { text-align: center; flex: 1; }
+
+    /* 2. Main Header */
+    header {
+      background-color: #081f37;
+      color: #e6c67c;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-icon {
+      color: #ffffff;
+      font-size: 1.2rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e6c67c;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .header-right {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* 3. Editorial Full-Height Hero */
+    .hero {
+      position: relative;
+      height: 78vh;
+      min-height: 520px;
+      /* Replace URL below with your own uploaded hero photo filename e.g. url('hero.jpg') */
+      background: linear-gradient(rgba(25, 18, 14, 0.38), rgba(25, 18, 14, 0.45)),
+                  url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      color: #ffffff;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.75rem;
+      line-height: 1.15;
+      font-weight: 500;
+      margin-bottom: 16px;
+      max-width: 340px;
+    }
+    .hero p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      max-width: 340px;
+      margin-bottom: 30px;
+      color: #f3ece6;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .btn-solid {
+      background-color: #ffffff;
+      color: #081f37;
+      padding: 15px 20px;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+    }
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      padding: 15px 20px;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    /* 4. Circular Category Highlights (Visible right below hero) */
+    .categories {
+      display: flex;
+      justify-content: space-around;
+      padding: 24px 12px 10px;
+      gap: 10px;
+      overflow-x: auto;
+    }
+    .cat-item {
+      text-align: center;
+      text-decoration: none;
+      color: #081f37;
+      min-width: 75px;
+    }
+    .cat-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #f4ece6;
+      border: 1px solid #e6c67c;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #6e5a4f;
+      overflow: hidden;
+    }
+    .cat-item span {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* 5. Product Grid */
+    .section {
+      padding: 36px 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      text-align: center;
+      color: #081f37;
+      margin-bottom: 24px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .product-card {
+      text-align: left;
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #f7f3f0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8c7a6b;
+      font-size: 0.8rem;
+    }
+    .product-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+    }
+    .product-price {
+      font-size: 0.82rem;
+      color: #081f37;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .product-cta {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #081f37;
+      border-bottom: 1px solid #081f37;
+      text-decoration: none;
+      padding-bottom: 2px;
+    }
+
+    /* 6. Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      background-color: #25d366;
+      color: #ffffff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      z-index: 99;
+      font-size: 1.5rem;
+    }
+
+    /* 7. App-Style Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 12px;
+      z-index: 100;
+    }
+    .nav-item {
+      text-decoration: none;
+      color: #444444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-item.active {
+      color: #081f37;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>&lsaquo;</span>
+    <span>Free shipping across India on orders above ₹1,999</span>
+    <span>&rsaquo;</span>
+  </div>
+
+  <!-- Navy & Gold Header -->
+  <header>
+    <a href="#collection" class="header-icon">&#9776;</a>
+    <a href="#" class="brand-logo">Jewels Reflection</a>
+    <div class="header-right">
+      <a href="#collection" class="header-icon">&#128269;</a>
+      <a href="#collection" class="header-icon">&#128717;</a>
+    </div>
+  </header>
+
+  <!-- Full-Screen Editorial Hero -->
+  <section class="hero">
+    <h1>Your Complete Jewellery Wardrobe</h1>
+    <p>Shop new arrivals, bestsellers and everyday essentials for every mood and moment.</p>
+    <div class="hero-buttons">
+      <a href="#collection" class="btn-solid">Shop New Arrivals</a>
+      <a href="#eras" class="btn-outline">Explore Our Eras</a>
+    </div>
+  </section>
+
+  <!-- Circular Category Highlights -->
+  <div class="categories" id="eras">
+    <a href="#collection" class="cat-item">
+      <div class="cat-circle">Rings</div>
+      <span>Rings</span>
+    </a>
+    <a href="#collection" class="cat-item">
+      <div class="cat-circle">Earrings</div>
+      <span>Earrings</span>
+    </a>
+    <a href="#collection" class="cat-item">
+      <div class="cat-circle">Necklaces</div>
+      <span>Necklaces</span>
+    </a>
+    <a href="#collection" class="cat-item">
+      <div class="cat-circle">Bracelets</div>
+      <span>Bracelets</span>
+    </a>
+  </div>
+
+  <!-- Featured Products Grid -->
+  <section class="section" id="collection">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-img">Product Photo 1</div>
+        <div class="product-title">18K Gold Plated Chain Set</div>
+        <div class="product-price">₹1,499</div>
+        <a href="https://wa.me/919999999999?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%2018K%20Gold%20Plated%20Chain%20Set" class="product-cta">Order on WhatsApp</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">Product Photo 2</div>
+        <div class="product-title">Minimalist Link Bracelet</div>
+        <div class="product-price">₹999</div>
+        <a href="https://wa.me/919999999999?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Minimalist%20Link%20Bracelet" class="product-cta">Order on WhatsApp</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">Product Photo 3</div>
+        <div class="product-title">Sculpted Hoop Earrings</div>
+        <div class="product-price">₹849</div>
+        <a href="https://wa.me/919999999999?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Sculpted%20Hoop%20Earrings" class="product-cta">Order on WhatsApp</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">Product Photo 4</div>
+        <div class="product-title">Dainty Stackable Ring Trio</div>
+        <div class="product-price">₹799</div>
+        <a href="https://wa.me/919999999999?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Dainty%20Stackable%20Ring%20Trio" class="product-cta">Order on WhatsApp</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Chat Button (Replace 919999999999 with your WhatsApp number) -->
+  <a href="https://wa.me/919999999999" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">&#128172;</a>
+
+  <!-- Fixed Bottom Mobile Navigation Bar -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">&#8962;<span>Home</span></a>
+    <a href="#collection" class="nav-item">&#10024;<span>New</span></a>
+    <a href="#collection" class="nav-item">&#9825;<span>Wishlist</span></a>
+    <a href="#collection" class="nav-item">&#128717;<span>Bag</span></a>
+  </nav>
+
+</body>
+</html>
