@@ -7,11 +7,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: #ffffff;
       color: #1a1a1a;
-      padding-bottom: 70px; /* Space for fixed bottom nav */
+      padding-bottom: 70px;
     }
 
     /* 1. Top Announcement Bar */
@@ -20,10 +21,10 @@
       color: #ffffff;
       font-size: 0.72rem;
       letter-spacing: 0.5px;
-      padding: 8px 3px;
+      padding: 8px 16px;
       display: flex;
       justify-content: space-between;
-      align-items: left;
+      align-items: center;
     }
     .announcement-bar span { text-align: center; flex: 1; }
 
@@ -39,6 +40,15 @@
       top: 0;
       z-index: 100;
     }
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
     .header-icon {
       color: #ffffff;
       font-size: 1.2rem;
@@ -47,7 +57,7 @@
     }
     .brand-logo {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.00rem;
+      font-size: 1.35rem;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: #e6c67c;
@@ -60,12 +70,116 @@
       align-items: center;
     }
 
-    /* 3. Editorial Full-Height Hero */
+    /* 3. Boutique White Slide-Out Menu */
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 31, 55, 0.45);
+      z-index: 190;
+    }
+    .menu-backdrop.open {
+      display: block;
+    }
+    .side-drawer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: 480px;
+      background-color: #ffffff;
+      color: #081f37;
+      z-index: 200;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px;
+      border-bottom: 1px solid #ececec;
+    }
+    .drawer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: #081f37;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #081f37;
+      font-size: 1.8rem;
+      font-weight: 300;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .drawer-list {
+      list-style: none;
+    }
+    .drawer-item {
+      border-bottom: 1px solid #ececec;
+    }
+    .drawer-row {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: #081f37;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-arrow {
+      font-size: 1rem;
+      color: #081f37;
+      transition: transform 0.25s ease;
+    }
+    .drawer-item.expanded .drawer-arrow {
+      transform: rotate(180deg);
+    }
+    .submenu {
+      display: none;
+      background-color: #faf8f6;
+      padding: 6px 0 14px;
+      border-top: 1px solid #f2eee9;
+    }
+    .drawer-item.expanded .submenu {
+      display: block;
+    }
+    .submenu a {
+      display: block;
+      padding: 12px 36px;
+      text-decoration: none;
+      color: #3a4654;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .submenu a:hover {
+      color: #081f37;
+      font-weight: 600;
+    }
+
+    /* 4. Editorial Hero */
     .hero {
       position: relative;
-      height: 78vh;
-      min-height: 520px;
-      /* Replace URL below with your own uploaded hero photo filename e.g. url('hero.jpg') */
+      height: 75vh;
+      min-height: 500px;
       background: linear-gradient(rgba(25, 18, 14, 0.38), rgba(25, 18, 14, 0.45)),
                   url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
       display: flex;
@@ -122,31 +236,36 @@
       background: rgba(0, 0, 0, 0.12);
     }
 
-    /* 4. Circular Category Highlights (Visible right below hero) */
+    /* 5. Circular Category Highlights */
     .categories {
       display: flex;
       justify-content: space-around;
-      padding: 24px 12px 10px;
-      gap: 10px;
+      padding: 28px 16px 12px;
+      gap: 14px;
       overflow-x: auto;
+      max-width: 1000px;
+      margin: 0 auto;
     }
     .cat-item {
       text-align: center;
       text-decoration: none;
       color: #081f37;
-      min-width: 75px;
+      min-width: 76px;
+      cursor: pointer;
     }
     .cat-circle {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background-color: #f4ece6;
-      border: 1px solid #e6c67c;
+      border: 1.5px solid #e6c67c;
       margin: 0 auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      line-height: 1.2;
+      padding: 6px;
       color: #6e5a4f;
       overflow: hidden;
     }
@@ -154,21 +273,22 @@
       font-size: 0.68rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* 5. Product Grid */
+    /* 6. New Arrivals Product Grid */
     .section {
-      padding: 36px 16px;
+      padding: 32px 16px;
       max-width: 1000px;
       margin: 0 auto;
     }
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
+      font-size: 2rem;
       text-align: center;
       color: #081f37;
       margin-bottom: 24px;
+      font-weight: 500;
     }
     .product-grid {
       display: grid;
@@ -178,25 +298,24 @@
     @media (min-width: 768px) {
       .product-grid { grid-template-columns: repeat(4, 1fr); }
     }
-    .product-card {
-      text-align: left;
-    }
     .product-img {
       width: 100%;
       aspect-ratio: 3 / 4;
-      background-color: #f7f3f0;
+      background-color: #f4efeb;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #8c7a6b;
       font-size: 0.8rem;
+      overflow: hidden;
     }
     .product-title {
       font-size: 0.82rem;
       font-weight: 500;
       margin-bottom: 4px;
       color: #1a1a1a;
+      line-height: 1.35;
     }
     .product-price {
       font-size: 0.82rem;
@@ -215,7 +334,61 @@
       padding-bottom: 2px;
     }
 
-    /* 6. Floating WhatsApp Button */
+    /* 7. About Us Section */
+    .about-section {
+      background-color: #f7f3f0;
+      padding: 48px 20px;
+      text-align: center;
+      border-top: 1px solid #ece4de;
+      border-bottom: 1px solid #ece4de;
+      margin-top: 20px;
+    }
+    .about-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .about-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #8c6d2e;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .about-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: #081f37;
+      margin-bottom: 16px;
+    }
+    .about-section p {
+      font-size: 0.86rem;
+      line-height: 1.75;
+      color: #4a423d;
+      margin-bottom: 18px;
+    }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2d8d0;
+    }
+    .pillar-item strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #081f37;
+      margin-bottom: 4px;
+    }
+    .pillar-item span {
+      font-size: 0.72rem;
+      color: #6e6259;
+    }
+
+    /* 8. Floating WhatsApp & Bottom Nav */
     .whatsapp-float {
       position: fixed;
       bottom: 76px;
@@ -233,8 +406,6 @@
       z-index: 99;
       font-size: 1.5rem;
     }
-
-    /* 7. App-Style Fixed Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -266,44 +437,103 @@
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
+  <!-- Announcement Bar -->
   <div class="announcement-bar">
     <span>&lsaquo;</span>
-    <span>Free shipping across India on every order</span>
+    <span>Free shipping across India on orders above ₹1,999</span>
     <span>&rsaquo;</span>
   </div>
 
-  <!-- Navy & Gold Header -->
+  <!-- Navy & Gold Header with 3-Line Menu Trigger -->
   <header>
-    <a href="#collection" class="header-icon">&#9776;</a>
-    <a href="#" class="brand-logo">Jewels Reflection</a>
+    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open menu">&#9776;</button>
+    <a href="index.html" class="brand-logo">Jewels Reflection</a>
     <div class="header-right">
       <a href="#collection" class="header-icon">&#128269;</a>
       <a href="#collection" class="header-icon">&#128717;</a>
     </div>
   </header>
 
-  <!-- Full-Screen Editorial Hero -->
+  <!-- Boutique White Slide-Out Menu -->
+  <div class="menu-backdrop" id="menuBackdrop" onclick="toggleMenu(false)"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Main navigation">
+    <div class="drawer-top">
+      <span class="drawer-title">Menu</span>
+      <button type="button" class="close-btn" onclick="toggleMenu(false)" aria-label="Close menu">&times;</button>
+    </div>
+
+    <ul class="drawer-list">
+      <li class="drawer-item">
+        <a href="#collection" class="drawer-row" onclick="toggleMenu(false)">
+          <span>New In</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </li>
+
+      <li class="drawer-item" id="catDropdown">
+        <button type="button" class="drawer-row" onclick="toggleSubmenu('catDropdown')">
+          <span>Fashion Jewellery</span>
+          <span class="drawer-arrow">&#8964;</span>
+        </button>
+        <div class="submenu">
+          <a href="Earrings/" onclick="toggleMenu(false)">Earrings</a>
+          <a href="Necklaces/" onclick="toggleMenu(false)">Necklaces</a>
+          <a href="#eras" onclick="toggleMenu(false)">Rings (Coming Soon)</a>
+          <a href="#collection" onclick="toggleMenu(false)">Bracelets</a>
+        </div>
+      </li>
+
+      <li class="drawer-item">
+        <a href="Earrings/" class="drawer-row" onclick="toggleMenu(false)">
+          <span>Earrings</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </li>
+
+      <li class="drawer-item">
+        <a href="Necklaces/" class="drawer-row" onclick="toggleMenu(false)">
+          <span>Necklaces</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </li>
+
+      <li class="drawer-item">
+        <a href="#about" class="drawer-row" onclick="toggleMenu(false)">
+          <span>About Us</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </li>
+
+      <li class="drawer-item">
+        <a href="https://wa.me/918700945825" target="_blank" class="drawer-row" onclick="toggleMenu(false)">
+          <span>Order on WhatsApp</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Hero Section -->
   <section class="hero">
     <h1>Your Complete Jewellery Wardrobe</h1>
     <p>Shop new arrivals, bestsellers and everyday essentials for every mood and moment.</p>
     <div class="hero-buttons">
       <a href="#collection" class="btn-solid">Shop New Arrivals</a>
-      <a href="#eras" class="btn-outline">Explore Our Eras</a>
+      <a href="#eras" class="btn-outline">Explore Categories</a>
     </div>
   </section>
 
-  <!-- Circular Category Highlights -->
+  <!-- Category Circles -->
   <div class="categories" id="eras">
-    <a href="#collection" class="cat-item">
-      <div class="cat-circle">Comming soon</div>
+    <a href="#eras" class="cat-item">
+      <div class="cat-circle">Coming<br>soon</div>
       <span>Rings</span>
     </a>
-    <a href="Earrings/index.html"class="cat-item">
+    <a href="Earrings/" class="cat-item">
       <div class="cat-circle">Earrings</div>
       <span>Earrings</span>
     </a>
-    <a href="Necklaces/index.html" class="cat-item">
+    <a href="Necklaces/" class="cat-item">
       <div class="cat-circle">Necklaces</div>
       <span>Necklaces</span>
     </a>
@@ -313,52 +543,96 @@
     </a>
   </div>
 
-  <!-- Featured Products Grid -->
+  <!-- New Arrivals Product Grid -->
   <section class="section" id="collection">
     <h2 class="section-title">New Arrivals</h2>
     <div class="product-grid">
 
+      <!-- Product 1 -->
       <div class="product-card">
         <div class="product-img">Product Photo 1</div>
-        <div class="product-title">American diamond CZ earrings pink</div>
-        <div class="product-price">₹2155</div>
-        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%2018K%20Gold%20Plated%20Chain%20Set" class="product-cta">Order on WhatsApp</a>
+        <div class="product-title">American Diamond CZ Earrings Pink</div>
+        <div class="product-price">₹2,155</div>
+        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20American%20Diamond%20CZ%20Earrings%20Pink%20(%E2%82%B92155)" class="product-cta">Order on WhatsApp</a>
       </div>
 
+      <!-- Product 2 -->
       <div class="product-card">
         <div class="product-img">Product Photo 2</div>
-        <div class="product-title">kudnan polki minimalist earring</div>
-        <div class="product-price">₹1535</div>
-        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Minimalist%20Link%20Bracelet" class="product-cta">Order on WhatsApp</a>
+        <div class="product-title">Kundan Polki Minimalist Earring</div>
+        <div class="product-price">₹1,535</div>
+        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Kundan%20Polki%20Minimalist%20Earring%20(%E2%82%B91535)" class="product-cta">Order on WhatsApp</a>
       </div>
 
+      <!-- Product 3 -->
       <div class="product-card">
         <div class="product-img">Product Photo 3</div>
-        <div class="product-title">Elephant earring blue </div>
-        <div class="product-price">₹1225</div>
-        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Sculpted%20Hoop%20Earrings" class="product-cta">Order on WhatsApp</a>
+        <div class="product-title">Elephant Earring Blue</div>
+        <div class="product-price">₹1,225</div>
+        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Elephant%20Earring%20Blue%20(%E2%82%B91225)" class="product-cta">Order on WhatsApp</a>
       </div>
 
+      <!-- Product 4 -->
       <div class="product-card">
         <div class="product-img">Product Photo 4</div>
         <div class="product-title">Dainty Stackable Ring Trio</div>
         <div class="product-price">₹799</div>
-        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Dainty%20Stackable%20Ring%20Trio" class="product-cta">Order on WhatsApp</a>
+        <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20Dainty%20Stackable%20Ring%20Trio%20(%E2%82%B9799)" class="product-cta">Order on WhatsApp</a>
       </div>
 
     </div>
   </section>
 
-  <!-- Floating WhatsApp Chat Button (Replace 918700945825 with your WhatsApp number) -->
+  <!-- About Us Section -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-eyebrow">Our Story</div>
+      <h2>About Jewels Reflection</h2>
+      <p>
+        At Jewels Reflection, we believe everyday jewellery should feel effortless, personal, and timeless. Every piece in our collection is thoughtfully curated to reflect your individual style—from minimal daily essentials to statement designs made for special moments.
+      </p>
+      <p>
+        We keep shopping simple and personal: browse our curated edits online and connect with us directly on WhatsApp for styling help, custom queries, and seamless doorstep delivery across India.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <strong>Curated Designs</strong>
+          <span>Everyday &amp; festive edits</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Personal Care</strong>
+          <span>Direct WhatsApp support</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Pan-India</strong>
+          <span>Safe doorstep shipping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Chat Button -->
   <a href="https://wa.me/918700945825" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">&#128172;</a>
 
-  <!-- Fixed Bottom Mobile Navigation Bar -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <a href="#" class="nav-item active">&#8962;<span>Home</span></a>
+    <a href="index.html" class="nav-item active">&#8962;<span>Home</span></a>
     <a href="#collection" class="nav-item">&#10024;<span>New</span></a>
-    <a href="#collection" class="nav-item">&#9825;<span>Wishlist</span></a>
-    <a href="#collection" class="nav-item">&#128717;<span>Bag</span></a>
+    <a href="#eras" class="nav-item">&#9825;<span>Wishlist</span></a>
+    <a href="https://wa.me/918700945825" target="_blank" class="nav-item">&#128717;<span>Bag</span></a>
   </nav>
+
+  <!-- Menu Toggle Script -->
+  <script>
+    function toggleMenu(open) {
+      document.getElementById('sideDrawer').classList.toggle('open', open);
+      document.getElementById('menuBackdrop').classList.toggle('open', open);
+    }
+
+    function toggleSubmenu(id) {
+      document.getElementById(id).classList.toggle('expanded');
+    }
+  </script>
 
 </body>
 </html>
