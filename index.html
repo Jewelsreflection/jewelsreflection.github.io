@@ -390,27 +390,34 @@
 
     /* 8. Floating WhatsApp & Bottom Nav */
     .whatsapp-float {
-      position: fixed;
-      right: 16px;
-      bottom: 76px;
-      z-index: 45;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--navy-deep);
-      border: 1.5px solid var(--gold-accent);
-      color: var(--gold-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(11, 25, 44, 0.25);
-      text-decoration: none;
-    }
-    .whatsapp-float svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-    }
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 45;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #0B192C;
+  border: 1.5px solid #C5A467;
+  color: #C5A467;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(11, 25, 44, 0.25);
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  background-color: #132640;
+}
+
+.whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
   </style>
 </head>
 <body>
