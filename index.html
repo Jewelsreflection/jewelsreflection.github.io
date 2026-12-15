@@ -390,34 +390,45 @@
 
     /* 8. Floating WhatsApp & Bottom Nav */
     .whatsapp-float {
-  position: fixed;
-  right: 16px;
-  bottom: 76px;
-  z-index: 45;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: #0B192C;
-  border: 1.5px solid #C5A467;
-  color: #C5A467;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(11, 25, 44, 0.25);
-  text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.whatsapp-float:hover {
-  transform: translateY(-2px);
-  background-color: #132640;
-}
-
-.whatsapp-float svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      background-color: #25d366;
+      color: #ffffff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      z-index: 99;
+      font-size: 1.5rem;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 12px;
+      z-index: 100;
+    }
+    .nav-item {
+      text-decoration: none;
+      color: #444444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
   </style>
 </head>
 <body>
