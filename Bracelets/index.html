@@ -40,6 +40,11 @@
       top: 0;
       z-index: 100;
     }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
     .menu-btn {
       background: none;
       border: none;
@@ -48,7 +53,7 @@
       cursor: pointer;
       line-height: 1;
       padding: 4px;
-      }
+    }
     .back-home {
       color: #ffffff;
       text-decoration: none;
@@ -328,7 +333,10 @@
 
   <!-- Header -->
   <header>
-    <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open menu">&#9776;</button>
+    <div class="header-left">
+      <button type="button" class="menu-btn" onclick="toggleMenu(true)" aria-label="Open menu">&#9776;</button>
+      <a href="../index.html" class="back-home">&lsaquo; Home</a>
+    </div>
     <a href="../index.html" class="brand-logo">Jewels Reflection</a>
     <div class="header-right">
       <a href="../index.html#collection" class="header-icon">&#128269;</a>
@@ -414,11 +422,9 @@
 
       <!-- Bracelet 1 -->
       <div class="product-card">
-        <div class="product-img">
-  <img src="Bracelet3mm.PNG" alt="AAA CZ Classic Tennis Bracelet">
-</div>
-        <div class="product-title">AAA CZ 3MM Classic Tennis Bracelet</div>
-        <div class="product-price">₹995</div>
+        <div class="product-img">Bracelet Photo 1</div>
+        <div class="product-title">AAA CZ Classic Tennis Bracelet</div>
+        <div class="product-price">₹1,899</div>
         <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20the%20AAA%20CZ%20Classic%20Tennis%20Bracelet%20(%E2%82%B91899)" class="product-cta">Order on WhatsApp</a>
       </div>
 
