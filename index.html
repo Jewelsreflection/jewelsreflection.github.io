@@ -391,20 +391,20 @@
     /* 8. Floating WhatsApp & Bottom Nav */
     .whatsapp-float {
       position: fixed;
-      bottom: 76px;
       right: 16px;
-      background-color: #25d366;
-      color: #ffffff;
-      width: 52px;
-      height: 52px;
+      bottom: 76px;
+      z-index: 45;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
+      background-color: var(--navy-deep);
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 18px rgba(11, 25, 44, 0.25);
       text-decoration: none;
-      z-index: 99;
-      font-size: 1.5rem;
     }
     .bottom-nav {
       position: fixed;
