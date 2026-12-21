@@ -430,6 +430,24 @@
       text-transform: uppercase;
     }
   </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -475,7 +493,7 @@
           <a href="Earrings/" onclick="toggleMenu(false)">Earrings</a>
           <a href="Necklaces/" onclick="toggleMenu(false)">Necklaces</a>
           <a href="#eras" onclick="toggleMenu(false)">Rings (Coming Soon)</a>
-          <a href="#collection" onclick="toggleMenu(false)">Bracelets</a>
+          <a href="Bracelets/" onclick="toggleMenu(false)">Bracelets</a>
         </div>
       </li>
 
@@ -579,7 +597,7 @@
         <div class="product-img">
           <img src="Necklaces/Necklace mint doublet.png" alt="Necklace Mint Doublet" style="width:100%; height:100%; object-fit:cover;">
         </div>
-        <div class="product-title">Necklace pendant mint doublet </div>
+        <div class="product-title">Necklace pendant mint doublet</div>
         <div class="product-price">₹5,245</div>
         <a href="https://wa.me/918700945825?text=Hi%20Jewels%20Reflection!%20I%20want%20to%20order%20Necklace%20mint%20doublet%20(%E2%82%B95245)" class="product-cta">Order on WhatsApp</a>
       </div>
@@ -589,31 +607,31 @@
 
   <!-- About Us Section -->
   <section class="about-section" id="about">
-  <div class="about-inner">
-    <div class="about-eyebrow">Our Story</div>
-    <h2>About Jewels Reflection</h2>
-    <p>
-      The spark for Jewels Reflection first came to life in 2022, born from a simple love for timeless, wearable elegance. In November 2023, that vision became reality as we launched with an everyday range of American Diamond jewellery and delicate bracelets.
-    </p>
-    <p>
-      Inspired by the artistry of fine heirloom jewellery, we evolved in August 2026 into a premium AAA CZ collection—crafted for diamond-like brilliance, refined settings, and lasting finish. Every piece is thoughtfully chosen to bring fine-jewellery radiance into your everyday and festive moments, backed by personal WhatsApp styling support and safe doorstep delivery across India.
-    </p>
-    <div class="about-pillars">
-      <div class="pillar-item">
-        <strong>Est. Nov 2023</strong>
-        <span>Conceived in 2022</span>
-      </div>
-      <div class="pillar-item">
-        <strong>Premium AAA CZ</strong>
-        <span>Elevated edit since Aug 2026</span>
-      </div>
-      <div class="pillar-item">
-        <strong>Personal Boutique</strong>
-        <span>1-on-1 WhatsApp care</span>
+    <div class="about-inner">
+      <div class="about-eyebrow">Our Story</div>
+      <h2>About Jewels Reflection</h2>
+      <p>
+        The spark for Jewels Reflection first came to life in 2022, born from a simple love for timeless, wearable elegance. In November 2023, that vision became reality as we launched with an everyday range of American Diamond jewellery and delicate bracelets.
+      </p>
+      <p>
+        Inspired by the artistry of fine heirloom jewellery, we evolved in August 2026 into a premium AAA CZ collection—crafted for diamond-like brilliance, refined settings, and lasting finish. Every piece is thoughtfully chosen to bring fine-jewellery radiance into your everyday and festive moments, backed by personal WhatsApp styling support and safe doorstep delivery across India.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <strong>Est. Nov 2023</strong>
+          <span>Conceived in 2022</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Premium AAA CZ</strong>
+          <span>Elevated edit since Aug 2026</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Personal Boutique</strong>
+          <span>1-on-1 WhatsApp care</span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- Floating WhatsApp Chat Button -->
   <a href="https://wa.me/918700945825" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">&#128172;</a>
